@@ -1,436 +1,394 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تحدي الروبو - 10 لغات</title>
-    <style>
-        :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --primary: #3b82f6;
-            --primary-hover: #2563eb;
-            --accent: #10b981;
-            --danger: #ef4444;
-            --text: #f8fafc;
-            --text-muted: #94a3b8;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحدي الروبو - 10 لغات</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+    .game-container {
+      width: 100%;
+      max-width: 540px;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+    }
+    .header { text-align: center; margin-bottom: 16px; }
+    .header h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    .header p { margin: 0; color: var(--muted); font-size: 0.92rem; }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    .stat-box strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-top: 3px;
+    }
+    .coins-val { color: #b45309; }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 15px;
-        }
+    .controls-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    select, input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 1rem;
+      outline: none;
+    }
+    select { flex: 1; min-width: 180px; }
 
-        .game-container {
-            background-color: var(--card-bg);
-            width: 100%;
-            max-width: 500px;
-            border-radius: 20px;
-            padding: 25px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            border: 1px solid #334155;
-        }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: 0.15s;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-hint { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .btn-shop { background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; }
 
-        .header {
-            text-align: center;
-            margin-bottom: 20px;
-        }
+    .robot-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .robot-label { color: var(--muted); font-size: 0.85rem; }
+    .robot-word { font-size: 1.8rem; font-weight: 800; margin: 6px 0; }
+    .target-letter {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
 
-        .header h1 {
-            font-size: 1.6rem;
-            color: var(--primary);
-            margin-bottom: 5px;
-        }
+    .input-group { display: flex; gap: 8px; margin-bottom: 10px; }
+    .msg {
+      min-height: 24px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .ok { color: var(--success); }
+    .err { color: var(--danger); }
 
-        .header p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
+    .banner-part2 {
+      display: none;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
 
-        .stats-bar {
-            display: flex;
-            justify-content: space-between;
-            background-color: #0f172a;
-            padding: 12px 15px;
-            border-radius: 12px;
-            margin-bottom: 20px;
-            font-weight: bold;
-        }
-
-        .stat-box span {
-            color: var(--accent);
-        }
-
-        .lang-selector {
-            margin-bottom: 20px;
-        }
-
-        .lang-selector label {
-            display: block;
-            margin-bottom: 8px;
-            font-size: 0.95rem;
-            color: var(--text-muted);
-        }
-
-        select {
-            width: 100%;
-            padding: 12px;
-            border-radius: 10px;
-            background-color: #0f172a;
-            color: var(--text);
-            border: 1px solid #475569;
-            font-size: 1rem;
-            outline: none;
-        }
-
-        .battle-arena {
-            background-color: #0f172a;
-            border-radius: 15px;
-            padding: 20px;
-            text-align: center;
-            margin-bottom: 20px;
-            border: 1px solid #334155;
-        }
-
-        .robot-badge {
-            display: inline-block;
-            background-color: rgba(59, 130, 246, 0.2);
-            color: var(--primary);
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            margin-bottom: 10px;
-        }
-
-        .robot-word {
-            font-size: 2rem;
-            font-weight: bold;
-            letter-spacing: 1px;
-            margin: 10px 0;
-            color: #fff;
-            direction: ltr;
-        }
-
-        .target-letter-box {
-            margin-top: 10px;
-            font-size: 1rem;
-            color: var(--text-muted);
-        }
-
-        .target-letter {
-            display: inline-block;
-            background-color: var(--accent);
-            color: #0f172a;
-            font-weight: bold;
-            padding: 2px 10px;
-            border-radius: 6px;
-            font-size: 1.2rem;
-            margin: 0 5px;
-            text-transform: uppercase;
-        }
-
-        .input-group {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-
-        input[type="text"] {
-            flex: 1;
-            padding: 14px;
-            border-radius: 10px;
-            border: 2px solid #475569;
-            background-color: #0f172a;
-            color: white;
-            font-size: 1.1rem;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-        input[type="text"]:focus {
-            border-color: var(--primary);
-        }
-
-        button {
-            padding: 14px 20px;
-            border: none;
-            border-radius: 10px;
-            background-color: var(--primary);
-            color: white;
-            font-weight: bold;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        button:hover {
-            background-color: var(--primary-hover);
-        }
-
-        .message {
-            text-align: center;
-            min-height: 24px;
-            font-size: 0.95rem;
-            margin-bottom: 15px;
-            font-weight: 500;
-        }
-
-        .msg-error { color: var(--danger); }
-        .msg-success { color: var(--accent); }
-
-        .history {
-            max-height: 130px;
-            overflow-y: auto;
-            background-color: #0f172a;
-            padding: 10px;
-            border-radius: 10px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        .history-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 5px 0;
-            border-bottom: 1px solid #1e293b;
-        }
-    </style>
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      width: 100%;
+      max-width: 390px;
+    }
+    .modal-card h3 { margin: 0 0 8px; }
+    .modal-card p { margin: 0 0 12px; font-size: 0.88rem; color: var(--muted); }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 0.82rem; margin-bottom: 4px; font-weight: 600; }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+    .btn-cancel { background: #e2e8f0; color: #1e293b; }
+  </style>
 </head>
 <body>
-
-<div class="game-container">
+  <div class="game-container">
     <div class="header">
-        <h1>🤖 تحدي الروبو - 10 لغات</h1>
-        <p>عطي كلمة كتبدا بآخر حرف من كلمة الروبو!</p>
+      <h1>🤖 تحدي الروبو - 10 لغات</h1>
+      <p>اعطِ كلمة تبدأ بآخر حرف من كلمة الروبو، واجمع الكوينز!</p>
     </div>
 
     <div class="stats-bar">
-        <div class="stat-box">النقاط: <span id="score">0</span></div>
-        <div class="stat-box">السلسلة: <span id="streak">0</span> 🔥</div>
-        <div class="stat-box">الوقت: <span id="timer">20</span>ث</div>
+      <div class="stat-box">النقاط<strong id="score">0</strong></div>
+      <div class="stat-box">السلسلة<strong id="streak">0</strong></div>
+      <div class="stat-box">الوقت<strong id="timer">20</strong></div>
+      <div class="stat-box">الكوينز<strong id="coins" class="coins-val">50</strong></div>
     </div>
 
-    <div class="lang-selector">
-        <label for="language">ختار اللغة اللي باغي تلعب بيها:</label>
-        <select id="language" onchange="changeLanguage()">
-            <option value="fr">🇫🇷 الفرنسية (Français)</option>
-            <option value="en">🇬🇧 الإنجليزية (English)</option>
-            <option value="es">🇪🇸 الإسبانية (Español)</option>
-            <option value="de">🇩🇪 الألمانية (Deutsch)</option>
-            <option value="it">🇮🇹 الإيطالية (Italiano)</option>
-            <option value="pt">🇵🇹 البرتغالية (Português)</option>
-            <option value="ar">🇲🇦 العربية (العربية)</option>
-            <option value="tr">🇹🇷 التركية (Türkçe)</option>
-            <option value="nl">🇳🇱 الهولندية (Nederlands)</option>
-            <option value="id">🇮🇩 الإندونيسية (Bahasa Indonesia)</option>
-        </select>
+    <div class="controls-row">
+      <select id="langSelect" onchange="changeLanguage()">
+        <option value="ar">🇲🇦 العربية (العربية)</option>
+        <option value="fr">🇫🇷 الفرنسية (Français)</option>
+        <option value="en">🇬🇧 الإنجليزية (English)</option>
+        <option value="es">🇪🇸 الإسبانية (Español)</option>
+        <option value="de">🇩🇪 الألمانية (Deutsch)</option>
+        <option value="it">🇮🇹 الإيطالية (Italiano)</option>
+        <option value="pt">🇵🇹 البرتغالية (Português)</option>
+        <option value="tr">🇹🇷 التركية (Türkçe)</option>
+        <option value="ru">🇷🇺 الروسية (Русский)</option>
+        <option value="ja">🇯🇵 اليابانية (日本語)</option>
+      </select>
+      <button class="btn-hint" onclick="buyHint()">💡 تلميح (50)</button>
+      <button class="btn-shop" onclick="openShop()">💳 شراء كوينز</button>
     </div>
 
-    <div class="battle-arena">
-        <div class="robot-badge">كلمة الروبو</div>
-        <div class="robot-word" id="robotWord">BONJOUR</div>
-        <div class="target-letter-box">
-            خاص كلمتك تبدا بحرف: <span class="target-letter" id="targetLetter">R</span>
-        </div>
+    <div id="part2Banner" class="banner-part2">
+      🎉 <strong>إتمام الجزء الأول!</strong> وصلتي لـ 100 كوينز أو أكثر. المرجو تطوير الجزء الثاني (يمكنك الاستمرار في اللعب أو شراء تلميحات).
     </div>
 
-    <div class="message" id="message"></div>
+    <div class="robot-card">
+      <div class="robot-label">كلمة الروبو</div>
+      <div class="robot-word" id="robotWord">حصان</div>
+      <div>خاص كلمتك تبدأ بحرف: <span class="target-letter" id="targetChar">ن</span></div>
+    </div>
 
     <div class="input-group">
-        <input type="text" id="userInput" placeholder="كتب كلمتك هنا..." autocomplete="off">
-        <button onclick="submitWord()">إرسال</button>
+      <input type="text" id="wordInput" placeholder="كتب كلمتك هنا..." onkeydown="if(event.key==='Enter') submitWord()" />
+      <button class="btn-primary" onclick="submitWord()">إرسال</button>
     </div>
 
-    <div class="history" id="history">
-        <div style="text-align: center; color: #64748b;">سجل الكلمات غيبان هنا...</div>
-    </div>
-</div>
+    <div id="message" class="msg"></div>
+  </div>
 
-<script>
-    // قاموس الكلمات لـ 10 لغات باش الروبو يقدر يجاوبك ديما
-    const dictionary = {
-        fr: ["bonjour", "robot", "table", "ecole", "livre", "orange", "etoile", "enfant", "tigre", "elephant", "train", "nuage", "girafe", "avion", "navire", "soleil", "lune", "maison", "oiseau", "univers", "serpent", "tomate", "eau", "usine", "arbre"],
-        en: ["apple", "elephant", "tiger", "robot", "train", "night", "tree", "eagle", "earth", "house", "energy", "yellow", "water", "river", "rocket", "time", "island", "dragon", "nature", "ocean", "name", "engine", "star", "rain", "notebook"],
-        es: ["amigo", "oso", "oreja", "arbol", "libro", "ojo", "ola", "avion", "nube", "elefante", "estrella", "agua", "azul", "luz", "zapato", "oro", "octubre", "escuela", "amor", "raton", "noche", "espejo", "gato", "tigre", "isla"],
-        de: ["apfel", "luft", "tisch", "haus", "sonne", "erde", "elefant", "tiger", "regen", "nacht", "tag", "garten", "name", "insel", "licht", "tier", "reise", "eule", "wasser", "fluss", "stadt", "traum", "mond", "dorf", "feuer"],
-        it: ["amico", "orso", "oro", "occhio", "isola", "albero", "oceano", "onda", "amore", "elefante", "energia", "acqua", "aria", "arte", "estate", "terra", "rana", "notte", "tempo", "ombra", "angelo", "fuoco", "luna", "nave", "sole"],
-        pt: ["amigo", "ouro", "olho", "onda", "amor", "rio", "oceano", "navio", "ilha", "arvore", "escola", "agua", "azul", "lua", "aviao", "noite", "estrela", "elefante", "tempo", "osso", "tigre", "fogo", "gato", "sol", "livro"],
-        ar: ["اسد", "دار", "رمان", "نمر", "رياح", "حصان", "نجمة", "تفاح", "حوت", "تمر", "ربيع", "عصفور", "وردة", "هاتف", "فيل", "ليمون", "نهر", "رمال", "ليل", "لوحة", "هرم", "مدرسة", "تاج", "جمل", "كتاب"],
-        tr: ["araba", "aslan", "nar", "resim", "masa", "ayna", "elma", "ates", "su", "ucak", "kedi", "insan", "nefes", "saat", "tren", "deniz", "zaman", "okul", "limon", "orman", "yildiz", "kalem", "ekmek", "kitap", "pencere"],
-        nl: ["appel", "leeuw", "water", "regen", "nacht", "trein", "naam", "maan", "neus", "ster", "roos", "school", "licht", "tafel", "land", "dier", "rivier", "eiland", "deur", "raam", "muis", "slang", "gras", "stad", "vuur"],
-        id: ["apel", "laut", "tanah", "hujan", "nama", "air", "rumah", "hari", "ikan", "naga", "api", "ibu", "ular", "roti", "awan", "nanas", "singa", "angin", "negara", "alam", "mata", "awan", "pohon", "kucing", "gajah"]
+  <!-- نافذة شراء الكوينز (محاكاة بطاقة) -->
+  <div id="shopModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3>💳 شحن الكوينز (تجريبي)</h3>
+      <p>أدخل معلومات بطاقة تجريبية لإضافة 100 كوينز (لا يتم خصم أموال حقيقية).</p>
+      <div class="field">
+        <label>رقم البطاقة (تجريبي)</label>
+        <input type="text" id="cardNum" placeholder="4242 •••• •••• 4242" />
+      </div>
+      <div class="field">
+        <label>الاسم على البطاقة</label>
+        <input type="text" id="cardName" placeholder="ZAID" />
+      </div>
+      <div id="shopMsg" class="msg"></div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeShop()">إغلاق</button>
+        <button class="btn-primary" onclick="processDemoPayment()">تأكيد (+100 كوينز)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WORD_BANK = {
+      ar: ["حصان", "نمر", "رمال", "ليمون", "نجمة", "أسد", "ديك", "كتاب", "بحر", "رمان", "نهر", "رعد"],
+      fr: ["bonjour", "robot", "table", "etoile", "arbre", "lion", "nuage", "soleil", "livre", "ecole"],
+      en: ["tiger", "river", "lemon", "night", "train", "apple", "earth", "house", "eagle", "ocean"],
+      es: ["perro", "oso", "agua", "amigo", "sol", "luna", "arbol", "libro", "mesa", "gato"],
+      de: ["haus", "sonne", "erde", "apfel", "lampe", "ente", "insel", "leben", "nase", "tisch"],
+      it: ["cane", "erba", "albero", "oro", "ombra", "amico", "sole", "luna", "isola", "arte"],
+      pt: ["casa", "amor", "rio", "onda", "arvore", "estrela", "lua", "sol", "mar", "ilha"],
+      tr: ["masa", "araba", "anne", "elma", "agac", "deniz", "gunes", "kedi", "liman", "nehir"],
+      ru: ["дом", "мир", "рук", "кот", "лес", "сон", "нос", "сад", "день", "ночь"],
+      ja: ["さくら", "らくだ", "だいち", "ちず", "すし", "しま", "まど", "とり", "りす", "つき"]
     };
 
-    let currentLang = 'fr';
-    let currentRobotWord = '';
-    let usedWords = new Set();
+    let lang = "ar";
     let score = 0;
     let streak = 0;
+    let coins = 50;
     let timeLeft = 20;
-    let timerInterval;
-
-    const robotWordEl = document.getElementById('robotWord');
-    const targetLetterEl = document.getElementById('targetLetter');
-    const userInputEl = document.getElementById('userInput');
-    const messageEl = document.getElementById('message');
-    const scoreEl = document.getElementById('score');
-    const streakEl = document.getElementById('streak');
-    const timerEl = document.getElementById('timer');
-    const historyEl = document.getElementById('history');
-
-    // تنظيف الكلمة من الحركات أو الهمزات البسيطة فالعربية والحروف اللاتينية
-    function normalizeWord(word) {
-        return word.trim().toLowerCase()
-            .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-            .replace(/[أإآ]/g, 'ا')
-            .replace(/ة/g, 'ه');
-    }
+    let currentRobotWord = "حصان";
+    let usedWords = new Set(["حصان"]);
+    let part1Completed = false;
+    let timerId = null;
 
     function getLastChar(word) {
-        const clean = normalizeWord(word);
-        return clean.charAt(clean.length - 1);
+      const cleaned = word.trim();
+      return cleaned ? cleaned[cleaned.length - 1].toLowerCase() : "";
     }
 
-    function getFirstChar(word) {
-        const clean = normalizeWord(word);
-        return clean.charAt(0);
+    function updateUI() {
+      document.getElementById("score").textContent = score;
+      document.getElementById("streak").textContent = streak;
+      document.getElementById("coins").textContent = coins;
+      document.getElementById("timer").textContent = timeLeft;
+      document.getElementById("robotWord").textContent = currentRobotWord;
+      document.getElementById("targetChar").textContent = getLastChar(currentRobotWord);
+
+      if (coins >= 100 && !part1Completed) {
+        part1Completed = true;
+        document.getElementById("part2Banner").style.display = "block";
+      }
+    }
+
+    function showMessage(text, isOk) {
+      const el = document.getElementById("message");
+      el.textContent = text;
+      el.className = "msg " + (isOk ? "ok" : "err");
+    }
+
+    function pickRobotWord(startingWith = null) {
+      const pool = WORD_BANK[lang] || WORD_BANK.ar;
+      let candidates = pool.filter(w => !usedWords.has(w.toLowerCase()));
+      if (startingWith) {
+        const filtered = candidates.filter(w => w[0].toLowerCase() === startingWith.toLowerCase());
+        if (filtered.length > 0) candidates = filtered;
+      }
+      if (candidates.length === 0) {
+        usedWords.clear();
+        candidates = pool;
+      }
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      currentRobotWord = chosen;
+      usedWords.add(chosen.toLowerCase());
     }
 
     function startTimer() {
-        clearInterval(timerInterval);
-        timeLeft = 20;
-        timerEl.textContent = timeLeft;
-        timerInterval = setInterval(() => {
-            timeLeft--;
-            timerEl.textContent = timeLeft;
-            if (timeLeft <= 0) {
-                clearInterval(timerInterval);
-                showMessage("⏰ سالا الوقت! الروبو ربح هاد الجولة. عاود جرب!", "error");
-                streak = 0;
-                streakEl.textContent = streak;
-                pickRandomRobotWord();
-                startTimer();
-            }
-        }, 1000);
-    }
-
-    function pickRandomRobotWord(startingLetter = null) {
-        const words = dictionary[currentLang];
-        let candidates = words.filter(w => !usedWords.has(w));
-        
-        if (startingLetter) {
-            const matching = candidates.filter(w => getFirstChar(w) === startingLetter);
-            if (matching.length > 0) {
-                candidates = matching;
-            }
+      clearInterval(timerId);
+      timeLeft = 20;
+      document.getElementById("timer").textContent = timeLeft;
+      timerId = setInterval(() => {
+        timeLeft--;
+        document.getElementById("timer").textContent = timeLeft;
+        if (timeLeft <= 0) {
+          streak = 0;
+          showMessage("⏳ سالا الوقت! الروبو ربح هاد الجولة، عاود جرب.", false);
+          pickRobotWord();
+          timeLeft = 20;
+          updateUI();
         }
-
-        if (candidates.length === 0) {
-            usedWords.clear();
-            candidates = words;
-        }
-
-        const chosen = candidates[Math.floor(Math.random() * candidates.length)];
-        currentRobotWord = chosen;
-        usedWords.add(chosen);
-
-        robotWordEl.textContent = currentLang === 'ar' ? chosen : chosen.toUpperCase();
-        robotWordEl.style.direction = currentLang === 'ar' ? 'rtl' : 'ltr';
-        userInputEl.style.direction = currentLang === 'ar' ? 'rtl' : 'ltr';
-        
-        const lastChar = getLastChar(chosen);
-        targetLetterEl.textContent = currentLang === 'ar' ? lastChar : lastChar.toUpperCase();
+      }, 1000);
     }
 
     function changeLanguage() {
-        currentLang = document.getElementById('language').value;
-        usedWords.clear();
-        historyEl.innerHTML = '';
-        showMessage(`تبدلات اللغة! يلاه نبداو التحدي.`, "success");
-        pickRandomRobotWord();
-        startTimer();
-    }
-
-    function showMessage(text, type) {
-        messageEl.textContent = text;
-        messageEl.className = 'message ' + (type === 'error' ? 'msg-error' : 'msg-success');
-    }
-
-    function addToHistory(userW, robotW) {
-        if (usedWords.size <= 2) historyEl.innerHTML = '';
-        const item = document.createElement('div');
-        item.className = 'history-item';
-        item.innerHTML = `<span>نتا: <b>${userW}</b></span> <span>🤖 الروبو: <b>${robotW}</b></span>`;
-        historyEl.prepend(item);
+      lang = document.getElementById("langSelect").value;
+      usedWords.clear();
+      pickRobotWord();
+      updateUI();
+      startTimer();
+      showMessage("", true);
     }
 
     function submitWord() {
-        const rawInput = userInputEl.value.trim();
-        if (!rawInput) return;
+      const input = document.getElementById("wordInput");
+      const guess = input.value.trim();
+      const needed = getLastChar(currentRobotWord);
 
-        if (rawInput.length < 2) {
-            showMessage("❌ الكلمة قصيرة بزاف! كتب كلمة فيها كثر من حرف.", "error");
-            return;
-        }
+      if (!guess) return;
 
-        const requiredChar = getLastChar(currentRobotWord);
-        const userFirstChar = getFirstChar(rawInput);
+      if (guess[0].toLowerCase() !== needed) {
+        streak = 0;
+        showMessage(`❌ خاص كلمتك تبدأ بحرف "${needed}"!`, false);
+        updateUI();
+        return;
+      }
 
-        if (userFirstChar !== requiredChar) {
-            showMessage(`❌ خاص كلمتك تبدا بحرف "${requiredChar.toUpperCase()}"!`, "error");
-            streak = 0;
-            streakEl.textContent = streak;
-            return;
-        }
+      score += 10;
+      streak += 1;
+      coins += 10;
+      usedWords.add(guess.toLowerCase());
+      input.value = "";
 
-        const normalizedInput = normalizeWord(rawInput);
-        if (usedWords.has(normalizedInput)) {
-            showMessage("⚠️ هاد الكلمة ديجا تلعبت! جرب كلمة أخرى.", "error");
-            return;
-        }
-
-        // الكلمة صحيحة
-        usedWords.add(normalizedInput);
-        score += 10 + (streak * 2);
-        streak++;
-        scoreEl.textContent = score;
-        streakEl.textContent = streak;
-
-        const userLastChar = getLastChar(rawInput);
-        const previousRobotWord = currentRobotWord;
-        
-        pickRandomRobotWord(userLastChar);
-        addToHistory(rawInput, currentRobotWord);
-        showMessage(`✅ برافو! الروبو جاوبك بكلمة "${currentRobotWord.toUpperCase()}"`, "success");
-        
-        userInputEl.value = '';
-        startTimer();
+      const nextChar = getLastChar(guess);
+      pickRobotWord(nextChar);
+      showMessage(`✅ برافو! ربحتي +10 كوينز. الروبو جاوبك بكلمة "${currentRobotWord}".`, true);
+      updateUI();
+      startTimer();
     }
 
-    // الإرسال بالضغط على زر Enter
-    userInputEl.addEventListener("keypress", function(event) {
-        if (event.key === "Enter") {
-            event.preventDefault();
-            submitWord();
-        }
-    });
+    function buyHint() {
+      if (coins < 50) {
+        showMessage("❌ ما عندكش 50 كوينز! تقدر تشحن الكوينز أو تجمعهم باللعب.", false);
+        return;
+      }
+      coins -= 50;
+      const needed = getLastChar(currentRobotWord);
+      const pool = WORD_BANK[lang] || WORD_BANK.ar;
+      const match = pool.find(w => w[0].toLowerCase() === needed);
+      const example = match ? `مثلاً فكرة كلمة بحرف "${needed}": ${match}` : `فكر في كلمة تبدأ بحرف "${needed}"`;
+      showMessage(`💡 تلميح (-50 كوينز): ${example}`, true);
+      updateUI();
+    }
 
-    // بداية اللعبة
-    pickRandomRobotWord();
+    function openShop() {
+      document.getElementById("shopMsg").textContent = "";
+      document.getElementById("shopModal").classList.add("open");
+    }
+
+    function closeShop() {
+      document.getElementById("shopModal").classList.remove("open");
+    }
+
+    function processDemoPayment() {
+      const num = document.getElementById("cardNum").value.trim();
+      if (num.length < 4) {
+        const sm = document.getElementById("shopMsg");
+        sm.textContent = "دخل رقم بطاقة تجريبي (مثلاً 4242).";
+        sm.className = "msg err";
+        return;
+      }
+      coins += 100;
+      updateUI();
+      closeShop();
+      showMessage("💳 تمت العملية التجريبية! تزادوك +100 كوينز.", true);
+    }
+
+    updateUI();
     startTimer();
-</script>
-
+  </script>
 </body>
 </html>
